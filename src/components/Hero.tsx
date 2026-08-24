@@ -1,6 +1,5 @@
 import {
   FaArrowRightLong,
-  FaDownload,
   FaGithub,
   FaLinkedin,
   FaXTwitter,
@@ -53,41 +52,45 @@ const Hero = () => {
         >
           <h1 className='text-center text-xl px-5 dark:text-white/90 dark:font-[200] sm:px-16'>
             <span className='font-semibold dark:text-green-300 text-3xl dark:font-normal'>
-              Frontend developer
+              Frontend Engineer
             </span>
-            <br />I build <i>beautiful, responsive, and functional</i> web apps
-            that solves{' '}
+            <br />
+            User conversion and retention happens before and after the page
+            loads
+            <br />I build{' '}
             <i>
-              <u>
-                <b>problems</b>
-              </u>
+              <u>fast</u>
+            </i>
+            ,{' '}
+            <i>
+              <u>intuitive</u>
             </i>{' '}
-            using{' '}
-            <u>
-              <b>ReactJS/NextJS</b>
-            </u>
+            web experiences designed to solve{' '}
+            <i>
+              <u>real problems.</u>
+            </i>
           </h1>
           <aside className='w-full flex flex-col-reverse gap-6 items-center'>
             <div className='flex flex-col items-center gap-5 w-full md:flex-row md:justify-center'>
               <a
                 className='group bg-gray-950 rounded-full w-fit flex justify-center items-center gap-4 py-[10px] px-6 text-gray-50 hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105'
-                href='#contact'
+                href='#projects'
                 onClick={() => {
-                  setActiveSection('Contact');
+                  setActiveSection('Projects');
                   setTimeOfLastClick(Date.now());
                 }}
               >
-                Send an Email{' '}
+                View My Work{' '}
                 <FaArrowRightLong className='text-white/50 group-hover:translate-x-1' />
               </a>
-              <a
+              {/* <a
                 className='group bg-white rounded-full w-fit flex justify-center items-center gap-3 py-[10px] px-6 font-semibold text-gray-900 hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/20 dark:text-white dark:font-[400]'
                 href='Resume.pdf'
                 download={true}
               >
                 Download CV{' '}
                 <FaDownload className='group-hover:translate-y-[1.5px] text-gray-500 text-sm transition-all dark:text-gray-900' />
-              </a>
+              </a> */}
             </div>
             <div className='flex gap-4 mt-4 sm:mt-0'>
               <a

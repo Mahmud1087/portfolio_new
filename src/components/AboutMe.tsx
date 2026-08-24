@@ -18,24 +18,16 @@ const AboutMe = () => {
     >
       <Title title='About Me' />
       <p className='text-lg dark:text-white/70 dark:font-[200] sm:px-6 lg:px-0 '>
-        Hi, I’m Abdulazeez — a Frontend Developer who believes good design
-        builds trust and performance builds loyalty. At BellBank Microfinance
-        Bank, I’ve worked on several fintech platforms where I handled the
-        entire frontend — from architecture and API integration to dashboards
-        that help people track, manage, and grow their businesses. One thing
-        people often notice about me is adaptability. I’ve jumped into projects
-        that required learning completely new technologies — and instead of
-        being intimidated, I saw them as opportunities to grow and deliver
-        results. Another is creativity. On one project, when a design update was
-        urgently needed, I created and implemented the interface myself —
-        turning a potential delay into a win that saved time, reduced cost, and
-        got me recognized by leadership. And through it all, I’ve learned that
-        effective communication is just as important as code — asking the right
-        questions, collaborating openly, and aligning ideas to build something
-        that truly solves problems. I’m passionate about creating clean,
-        conversion-driven interfaces that make people’s lives easier — and I’m
-        always excited to work with teams that value excellence, innovation, and
-        impact
+        I’m Mahmud Abdulazeez, a Frontend Engineer building fast, intuitive, and
+        reliable digital products with React, Next.js, and TypeScript.
+        <br />
+        I’ve worked on fintech products spanning payments, identity
+        verification, dashboards, and business tools, taking ownership across
+        frontend architecture, API integration, performance, and UX.
+        <br />
+        I’m a product-minded engineer who enjoys solving complex problems,
+        adapting quickly, and turning ideas into experiences that are useful,
+        scalable, and built to deliver real value.
         {/* I specialize in building web solutions using{' '}
         <span className='font-semibold dark:font-normal dark:text-white'>
           React.js, Next.js, TypeScript, Tailwind CSS as my core stack.{' '}

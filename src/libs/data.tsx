@@ -11,6 +11,7 @@ import gradific from '../assets/gradific.png';
 // import compressedImg3 from '../assets/compressed/foodex.jpg';
 // import compressedImg4 from '../assets/compressed/logisticsBlur.jpg';
 import { BriefcaseBusiness, Laptop, Monitor } from 'lucide-react';
+import CustomArr from './custom-arr';
 
 export const navMenu = [
   { id: 1, title: 'Home', link: '#' },
@@ -25,22 +26,26 @@ export const experiences = [
   {
     title: 'Frontend Developer',
     company: 'BellBank MFB',
-    period: 'Nov 2024 – Present',
+    period: 'Nov 2024 – May 2026',
     description: (
       <span>
-        ✅ Resolved critical billing discrepancy issue affecting user accounts
-        by debugging complex business logic in payment calculation system,
-        resulting in 10% improvement in user retention and enhanced customer
-        satisfaction
-        <br /> ✅ Maintained 85%+ test coverage using Jest for critical user
-        flows, reducing production bugs by 60% and improving deployment
-        confidence. <br /> ✅ Implemented comprehensive state management
-        architecture using React Query for server state and Zustand for client
-        state, reducing API calls by 40% and improving data consistency across
-        dashboards. <br /> ✅ Collaborated with cross-functional teams including
-        designers, backend engineers, and product managers through weekly code
-        reviews and sprint planning sessions, ensuring alignment on technical
-        requirements and delivery timelines
+        <CustomArr /> Developed responsive and interactive web applications from
+        design concepts and requirements for Bell Checkout, a payment gateway
+        platform, using React, TypeScript, Tailwind CSS, and REST API
+        integrations, achieving a 90% transaction success rate
+        <br /> <CustomArr /> Built reusable, maintainable, and efficient
+        frontend components for a self-service transaction management module
+        with real-time payment tracking, searchable transaction history, and
+        downloadable PDF statements, reducing customer support requests by 30%.
+        <br /> <CustomArr /> Developed the frontend of IDCheck v2, an identity
+        verification platform (NIN/BVN/Passport), integrating frontend
+        applications with APIs and backend services for fraud detection,
+        compliance, wallet management, and analytics with 200 internal
+        verifications processed. <br /> <CustomArr /> Collaborated with UI/UX
+        designers and backend developers to deliver seamless digital products
+        for GoTracker, a vehicle tracking platform, building responsive features
+        for GPS tracker purchases, subscription management, recurring payments,
+        and secure authentication <br />
       </span>
     ),
     icon: <BriefcaseBusiness size={16} className='text-white' />,
@@ -48,20 +53,27 @@ export const experiences = [
   {
     title: 'Frontend Developer',
     company: 'HNG Tech',
-    period: 'Feb 2025 – Present',
+    period: 'Feb 2023 – Aug 2024',
     description: (
       <span>
-        ✅ Building an AI grading tool that reduces educators’ grading time and
-        improves teaching productivity during early pilot testing.
+        <CustomArr /> Developed responsive and interactive web applications for
+        AI-powered grading and analytics interfaces using Next.js, TypeScript,
+        and Tailwind CSS, projected to improve educator workflow efficiency by
+        30%.
         <br />
-        ✅ Developed clean, high-performance UI screens with Next.js,
-        TypeScript, Tailwind, shadcn/ui, improving speed and usability across
-        key workflows
+        <CustomArr /> Built reusable, maintainable, and efficient frontend
+        components and a scalable dashboard architecture, reducing feature
+        delivery time by 25% and ensuring consistent user experience across the
+        platform.
         <br />
-        ✅ Built reusable UI components and frontend architecture that improved
-        team efficiency and ensured consistent product experience. <br />✅
-        Implemented React Query for optimized data fetching, resulting in
-        smoother grading interactions and fewer redundant API calls.
+        <CustomArr /> Integrated frontend applications with APIs and backend
+        services to deliver a complete billing experience, including
+        subscription selection, billing cards, payment workflows, and billing
+        details <br />
+        <CustomArr /> Implemented invitation and collaboration workflows
+        enabling platform owners, moderators, and learners to securely accept
+        invitations through role-specific, cross-browser compatible onboarding
+        flows.
         <br />
       </span>
     ),
@@ -70,7 +82,7 @@ export const experiences = [
   {
     title: 'Frontend Developer Intern',
     company: 'FlexiSAF Edusoft Limited',
-    period: 'Jan 2025 – May 2025',
+    period: 'Jan 2023 – Feb 2023',
     description: (
       <span>
         Built ({' '}
@@ -213,9 +225,14 @@ export const skillsData = [
   'ReactJS',
   'TypeScript',
   'Figma',
-  // 'NodeJS',
-  // 'ExpressJS',
-  // 'MongoDB',
+  'NodeJS',
+  'ExpressJS',
+  'MongoDB',
+  'React Query',
+  'Framer Motion',
+  'Git & GitHub',
+  'Responsive Design',
+  'Testing Libraries',
   'Collaboration',
   'API Integration',
 ] as const;
