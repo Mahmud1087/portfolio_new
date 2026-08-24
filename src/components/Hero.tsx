@@ -95,14 +95,14 @@ const Hero = () => {
             <div className='flex gap-4 mt-4 sm:mt-0'>
               <a
                 className='bg-white rounded-full w-10 h-10 grid place-items-center text-gray-900 text-lg hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/20 dark:text-white/70'
-                href='https://www.linkedin.com/in/enesifrontenddev'
+                href='https://www.linkedin.com/in/mahmudabdulazeez'
                 target='_blank'
               >
                 <FaLinkedin />
               </a>
               <a
                 className='bg-white rounded-full w-10 h-10 grid place-items-center text-lg hover:scale-110 transition shadow-xl shadow-black/20 active:scale-105 dark:bg-white/50'
-                href='https://www.x.com/MahmudEnesi'
+                href='https://www.x.com/MahmudAbdu99984'
                 target='_blank'
               >
                 <FaXTwitter />
