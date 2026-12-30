@@ -59,20 +59,25 @@ const Footer = () => {
         style={{ y: backgroundY }}
         className='pointer-events-none absolute -inset-x-10 -top-16 bg-[radial-gradient(ellipse_at_50%_100%,rgba(249,115,22,0.10),transparent_65%)]'
       />
-      <div className='relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-6'>
+      <div className='relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-3'>
         <a
           href='#'
           className='font-jolly text-3xl text-gray-900 transition-colors hover:text-orange-600 dark:text-white dark:hover:text-orange-400'
         >
-          Enesi.
-          <span className='text-orange-600 dark:text-orange-500'>DEV</span>
+          Mahmud
+          <span className='text-orange-600 dark:text-orange-500'>
+            {' '}
+            Abdulazeez
+          </span>
         </a>
-        <p className='text-sm'>&copy; enesi.dev❣️ All rights reserved.</p>
+        <p className='text-sm md:text-base'>
+          &copy; {new Date().getFullYear()} All rights reserved ❣️.
+        </p>
         <nav aria-label='Social links' className='flex items-center gap-3'>
           <a
             aria-label='LinkedIn'
             className='grid h-10 w-10 place-items-center rounded-full border border-gray-300 bg-white text-gray-800 transition-colors hover:border-orange-500 hover:text-orange-600 dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:text-orange-400'
-            href='https://www.linkedin.com/in/enesifrontenddev'
+            href='https://www.linkedin.com/in/mahmudabdulazeez'
             target='_blank'
             rel='noreferrer'
           >
