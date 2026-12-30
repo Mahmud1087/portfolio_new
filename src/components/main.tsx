@@ -12,6 +12,9 @@ import Skills from './Skills';
 import ContactMe from './ContactMe';
 import Footer from './Footer';
 import ThemeSwitcher from './ThemeSwitcher';
+import Services from './Services';
+import Testimonials from './Testimonials';
+import SectionHeading from './SectionHeading';
 
 export {
   Navbar,
@@ -28,4 +31,7 @@ export {
   ContactMe,
   Footer,
   ThemeSwitcher,
+  Services,
+  Testimonials,
+  SectionHeading,
 };

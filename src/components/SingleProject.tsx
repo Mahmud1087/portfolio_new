@@ -1,84 +1,127 @@
-import { useRef } from 'react';
-import { projectsData } from '../libs/data';
-import { useScroll, useTransform, motion } from 'framer-motion';
-import { LazyLoadImage } from 'react-lazy-load-image-component';
-import 'react-lazy-load-image-component/src/effects/blur.css';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
+import type { projectsData } from '../libs/data';
 
-type ProjectProps = (typeof projectsData)[number];
+type ProjectProps = {
+  project: (typeof projectsData)[number];
+  index: number;
+};
 
-const SingleProject = (project: ProjectProps) => {
-  const {
-    projectName,
-    description,
-    imageUrl,
-    stackUsed,
-    url,
-    compressedImg,
-    status,
-  } = project;
-
-  const ref = useRef<HTMLAnchorElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['0 1', '0.85 1'],
-  });
-
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.75, 1]);
+const SingleProject = ({ project, index }: ProjectProps) => {
+  const prefersReducedMotion = useReducedMotion();
+  const detailsId = `project-details-${index}`;
 
   return (
-    <motion.a
-      ref={ref}
-      style={{
-        scale: scaleProgress,
-        opacity: opacityProgress,
+    <motion.article
+      variants={{
+        hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 20 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: prefersReducedMotion ? 0 : 0.42,
+            delay: prefersReducedMotion ? 0 : index * 0.035,
+          },
+        },
       }}
-      href={url}
-      target='_blank'
-      className='group flex flex-col-reverse relative w-full h-fit bg-gray-200 rounded-xl border border-black/10 shadow-lg shadow-black/15 overflow-hidden hover:bg-gray-300 transition-all dark:bg-white/10 dark:hover:bg-white/20 sm:even:flex-row-reverse sm:flex-row sm:h-80'
+      whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+      className='overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-xl dark:border-white/10 dark:bg-gray-800/70'
     >
-      {status === 'In-Progress' && (
-        <div className='absolute right-2 top-3 px-5 py-1 rounded-full bg-yellow-300 text-blue-900 text-sm font-semibold z-10'>
-          In Progress
+      <aside
+        aria-label={`Open ${project.projectName} live project in a new tab`}
+        className='group/image relative block focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500'
+      >
+        <div className='relative aspect-[5/4] overflow-hidden bg-gray-200 dark:bg-gray-700'>
+          <img
+            src={project.imageUrl}
+            alt={`${project.projectName} project screenshot`}
+            loading='lazy'
+            className='h-full w-full object-cover transition-transform duration-700 group-hover/image:scale-105 motion-reduce:transition-none motion-reduce:group-hover/image:scale-100'
+          />
+          <div className='absolute inset-0 bg-gray-950/10 transition-colors group-hover/image:bg-gray-950/40 group-focus-visible/image:bg-gray-950/40' />
+          {project.status === 'In-Progress' && (
+            <span className='absolute left-4 top-4 rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-white'>
+              In progress
+            </span>
+          )}
+          <div className='flex justify-center flex-wrap items-center gap-3 absolute inset-x-0 bottom-5'>
+            <a href={project.url} target='_blank' rel='noreferrer' className=''>
+              <span className='flex translate-y-2 justify-center opacity-0 transition duration-300 group-hover/image:translate-y-0 group-hover/image:opacity-100 group-focus-visible/image:translate-y-0 group-focus-visible/image:opacity-100'>
+                <span className='inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-lg'>
+                  {project.hasMoreLinks ? project.mainUrlName : 'Go to website'}
+                  <ExternalLink aria-hidden='true' size={15} />
+                </span>
+              </span>
+            </a>
+            {project.hasMoreLinks &&
+              project.moreLinks.map((link, index) => {
+                return (
+                  <a
+                    href={link.url}
+                    key={index}
+                    target='_blank'
+                    rel='noreferrer'
+                    className=''
+                  >
+                    <span className='flex translate-y-2 justify-center opacity-0 transition duration-300 group-hover/image:translate-y-0 group-hover/image:opacity-100 group-focus-visible/image:translate-y-0 group-focus-visible/image:opacity-100'>
+                      <span className='inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-lg'>
+                        {link.name}
+                        <ExternalLink aria-hidden='true' size={15} />
+                      </span>
+                    </span>
+                  </a>
+                );
+              })}
+          </div>
         </div>
-      )}
-      <div className='w-full h-full flex flex-col text-start pt-5 px-5 sm:pt-10 sm:px-8 sm:w-1/2'>
-        <h1 className='text-2xl font-semibold mb-3 dark:font-normal dark:text-white sm:mb-5'>
-          {projectName}
-        </h1>
-        <p className=' dark:font-[200] dark:text-white/85 mb-6 sm:mb-0'>
-          {description}
-        </p>
-        <div className='mt-auto mb-8 flex gap-x-1 gap-y-2 flex-wrap sm:mb-12'>
-          {stackUsed.map((stack, i) => {
-            return (
-              <aside
-                key={i}
-                className='bg-gray-800 text-gray-50 font-serrat text-xs rounded-full px-3 py-1 border border-gray-200/30 shadow-lg shadow-black/50 dark:bg-gray-900 dark:border-none'
-              >
-                {stack}
-              </aside>
-            );
-          })}
+      </aside>
+
+      <div className='p-5 sm:p-6'>
+        <div className='flex items-start justify-between gap-3'>
+          <h3 className='text-xl font-semibold text-gray-900 dark:text-white'>
+            {project.projectName}
+          </h3>
+          <a
+            href={project.url}
+            target='_blank'
+            rel='noreferrer'
+            aria-label={`Open ${project.projectName} live project in a new tab`}
+            className='mt-1 shrink-0 rounded-sm text-gray-400 transition-colors hover:text-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 dark:hover:text-orange-400'
+          >
+            <ExternalLink aria-hidden='true' size={18} />
+          </a>
+        </div>
+
+        <div className='mt-3'>
+          <motion.div
+            id={detailsId}
+            initial={false}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.28,
+              ease: 'easeInOut',
+            }}
+            className='overflow-hidden'
+          >
+            <div className='pt-3'>
+              <p className='text-sm leading-relaxed text-gray-600 dark:text-gray-300'>
+                {project.description}
+              </p>
+              <div className='mt-4 flex flex-wrap gap-2'>
+                {project.stackUsed.map((stack) => (
+                  <span
+                    key={stack}
+                    className='rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-600 dark:border-white/10 dark:text-gray-300'
+                  >
+                    {stack}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
-      <div className='relative w-full h-56 p-3 sm:p-0 sm:h-full sm:w-1/2'>
-        <LazyLoadImage
-          placeholderSrc={compressedImg}
-          wrapperProps={{
-            style: {
-              width: '100%',
-              height: '100%',
-              borderRadius: 'inherit',
-            },
-          }}
-          src={imageUrl}
-          alt='Project Image Screenshot'
-          className='relative w-full shadow-lg shadow-black/40 h-full object-cover rounded-xl
-           sm:absolute sm:top-6 sm:-right-7 sm:shadow-2xl sm:shadow-black sm:group-hover:-translate-x-3 sm:group-hover:translate-y-3 sm:group-hover:-rotate-3 sm:group-hover:scale-[1.03] transition sm:group-even:group-hover:translate-x-3 sm:group-even:group-hover:translate-y-3 sm:group-even:group-hover:rotate-3 sm:group-even:group-hover:scale-[1.03 sm:group-even:-left-7'
-        />
-      </div>
-    </motion.a>
+    </motion.article>
   );
 };
+
 export default SingleProject;

@@ -1,9 +1,13 @@
 // import projectImg1 from '../assets/logistics.png';
-import greenremedies from '../assets/greenremedies.png';
-import fashmall from '../assets/fashmall.png';
-import notespace from '../assets/notespace.png';
-// import projectImg2 from '../assets/audiophile.png';
+// import greenremedies from '../assets/greenremedies.png';
+import gradific_companyy from '../assets/gradific_companyy.jpg';
+import ajnetworks from '../assets/aj_network.jpg';
+import bellmonie from '../assets/bellmonie.jpg';
 import gradific from '../assets/gradific.png';
+import bswaid from '../assets/bswaid.png';
+import bellcheckout from '../assets/bellcheckout.png';
+import medical_sgss from '../assets/medical_sgss.png';
+import idcheck from '../assets/idcheck.png';
 // import projectImg3 from '../assets/crappo.png';
 // import projectImg4 from '../assets/foodex.png';
 // import compressedImg1 from '../assets/compressed/audiophile.jpg';
@@ -15,21 +19,51 @@ import CustomArr from './custom-arr';
 
 export const navMenu = [
   { id: 1, title: 'Home', link: '#' },
-  { id: 2, title: 'About', link: '#about' },
-  { id: 2, title: 'Experience', link: '#experience' },
-  { id: 3, title: 'Projects', link: '#projects' },
-  { id: 4, title: 'Skills', link: '#skills' },
-  { id: 5, title: 'Contact', link: '#contact' },
+  // { id: 2, title: 'About', link: '#about' },
+  { id: 3, title: 'Services', link: '#services' },
+  { id: 4, title: 'Projects', link: '#projects' },
+  // { id: 5, title: 'Skills', link: '#skills' },
+  { id: 6, title: 'Experience', link: '#experience' },
+  { id: 7, title: 'Testimonials', link: '#testimonials' },
+  // { id: 8, title: 'Contact', link: '#contact' },
 ] as const;
 
 export const experiences = [
   {
-    title: 'Frontend Developer',
-    company: 'BellBank MFB',
-    period: 'Nov 2024 – May 2026',
+    title: 'Frontend Developer - Contract',
+    company: 'AJ Networks',
+    period: 'August 2026 – November 2026',
+    image: ajnetworks,
+    location: 'Remote',
     description: (
-      <span>
-        <CustomArr /> Developed responsive and interactive web applications from
+      <span className='text-[15px]'>
+        <CustomArr /> Architected and delivered the complete frontend for the
+        SGSS Medical platform (medical.sgssmombasa.org) with React, TypeScript,
+        Tailwind CSS, and Ant Design.
+        <br />
+        <CustomArr /> Integrated complex RESTful APIs using React Query and
+        Context API, implementing client-side caching, pagination, and resilient
+        loading, error, and empty states to guarantee reliability under live
+        conditions. <br />
+        {/* <CustomArr /> Normalized multi-source JSON payloads into clean,
+        standardized UI models (formatting dates, financial figures, and member
+        metrics) across modular, reusable frontend components. <br /> */}
+        <CustomArr /> Collaborated closely with backend engineers to align API
+        contracts, resolve edge-case integration bottlenecks, and manage
+        production deployments.
+      </span>
+    ),
+    icon: <Laptop size={16} className='text-white' />,
+  },
+  {
+    title: 'Frontend Developer - Full time',
+    company: 'BellBank (now BellMonie) MFB',
+    period: 'Nov 2024 – May 2026',
+    image: bellmonie,
+    location: 'Remote',
+    description: (
+      <span className='text-[15px]'>
+        <CustomArr /> Built responsive and interactive web applications from
         design concepts and requirements for Bell Checkout, a payment gateway
         platform, using React, TypeScript, Tailwind CSS, and REST API
         integrations, achieving a 90% transaction success rate
@@ -41,21 +75,24 @@ export const experiences = [
         verification platform (NIN/BVN/Passport), integrating frontend
         applications with APIs and backend services for fraud detection,
         compliance, wallet management, and analytics with 200 internal
-        verifications processed. <br /> <CustomArr /> Collaborated with UI/UX
+        verifications processed. <br />
+        {/* <CustomArr /> Collaborated with UI/UX
         designers and backend developers to deliver seamless digital products
         for GoTracker, a vehicle tracking platform, building responsive features
         for GPS tracker purchases, subscription management, recurring payments,
-        and secure authentication <br />
+        and secure authentication <br /> */}
       </span>
     ),
     icon: <BriefcaseBusiness size={16} className='text-white' />,
   },
   {
-    title: 'Frontend Developer',
-    company: 'HNG Tech',
-    period: 'Feb 2023 – Aug 2024',
+    title: 'Frontend Developer - Apprenticeship',
+    company: 'Gradific',
+    period: 'Feb 2024 – Aug 2024',
+    image: gradific_companyy,
+    location: 'Remote',
     description: (
-      <span>
+      <span className='text-[15px]'>
         <CustomArr /> Developed responsive and interactive web applications for
         AI-powered grading and analytics interfaces using Next.js, TypeScript,
         and Tailwind CSS, projected to improve educator workflow efficiency by
@@ -79,25 +116,7 @@ export const experiences = [
     ),
     icon: <Monitor size={16} className='text-white' />,
   },
-  {
-    title: 'Frontend Developer Intern',
-    company: 'FlexiSAF Edusoft Limited',
-    period: 'Jan 2023 – Feb 2023',
-    description: (
-      <span>
-        Built ({' '}
-        <a
-          href='https://final-project-notespace.vercel.app/'
-          className='text-blue-500 underline'
-        >
-          NoteSpace
-        </a>{' '}
-        ), a note taking app as part of the final project of the internship.
-        Worked in an agile environment with weekly standups and deadlines.
-      </span>
-    ),
-    icon: <Laptop size={16} className='text-white' />,
-  },
+
   // {
   //   title: 'Frontend Developer',
   //   company: 'Enoverlab',
@@ -122,56 +141,106 @@ export const experiences = [
 
 export const projectsData = [
   {
-    projectName: 'Gradific',
+    projectName: 'Medical SGSS',
     description:
-      'An AI grading app that helps educators save time and reduce the stress of grading, allowing them focus more on what truly matters: the students.',
-    stackUsed: [
-      'NextJS',
-      'Typescript',
-      'TailwindCSS',
-      'Nexth Auth',
-      'API Integration',
-    ],
-    imageUrl: gradific,
-    url: 'https://gradific.com',
-    compressedImg: '',
-    status: 'In-Progress',
-  },
-  {
-    projectName: 'Green Remedies',
-    description:
-      'A web app that helps users find the best natural remedies for their health issues. With this app, users can search for remedies, read reviews, and even purchase products from the comfort of their homes.',
-    stackUsed: ['React', 'TailwindCSS', 'Figma', 'AOS library', 'Kinde Auth'],
-    imageUrl: greenremedies,
-    url: 'https://thegreenremedies.com',
-    compressedImg: '',
-    status: 'Completed',
-  },
-  {
-    projectName: 'FashMall',
-    description:
-      'Fashmall is a fashion marketplace built to empower small-scale sellers and buyers in the fashion industry. It solves the problem of disjointed, informal sales channels by offering a structured, user-friendly platform with dedicated dashboards for buyers and sellers.',
-    stackUsed: ['NextJS', 'TailwindCSS', 'Clerk', 'Convex'],
-    imageUrl: fashmall,
-    url: 'https://fashmall.netlify.app',
-    compressedImg: '',
-    status: 'In-Progress',
-  },
-  {
-    projectName: 'NoteSpace',
-    description:
-      'Notes Application that helps you organize your thoughts, ideas, inspiration, anything that comes to mind. Your personal notebook',
+      'A web application that provides a comprehensive platform for managing medical records, appointments, and patient information. It aims to streamline healthcare processes and improve patient care.',
     stackUsed: [
       'ReactJS',
       'Typescript',
       'TailwindCSS',
-      'Convex Auth',
-      'Convex',
+      'Ant Design',
+      'React Query',
     ],
-    imageUrl: notespace,
-    url: 'https://final-project-notespace.vercel.app/',
+    imageUrl: medical_sgss,
+    url: 'https://medical.sgssmombasa.org/',
     compressedImg: '',
+    hasMoreLinks: false,
+    mainUrlName: '',
+    moreLinks: [],
     status: 'Completed',
+  },
+  {
+    projectName: 'Bell Checkout',
+    description:
+      'A payment gateway that enables businesses to accept online payments securely and efficiently. It provides features such as transaction management, payment tracking, and accepts USSD, bank transfer, and Card.',
+    stackUsed: [
+      'React',
+      'TailwindCSS',
+      'Typescript',
+      'Ant Design',
+      // 'API Integration',
+      'React Query',
+    ],
+    imageUrl: bellcheckout,
+    url: 'https://checkout.bellmfb.com/pay/PAY26033023311672523516',
+    compressedImg: '',
+    hasMoreLinks: true,
+    mainUrlName: 'Payment Checkout',
+    moreLinks: [
+      {
+        name: 'Transaction Managment',
+        url: 'https://checkout.bellmfb.com/details',
+      },
+    ],
+    status: 'Completed',
+  },
+  {
+    projectName: 'Bswaid',
+    description:
+      'A travel agency platform that allows users plan, save, and travel for Hajj, Umrah & China. Users can also explore flexible packages, apply for visa processing — All in One Place.',
+    stackUsed: [
+      'NextJS',
+      'TailwindCSS',
+      'Typescript',
+      'API Integration',
+      'React Query',
+    ],
+    imageUrl: bswaid,
+    url: 'https://bswaid.netlify.app',
+    compressedImg: '',
+    hasMoreLinks: false,
+    mainUrlName: '',
+    moreLinks: [],
+    status: 'In-Progress',
+  },
+  {
+    projectName: 'Gradific',
+    description:
+      'A web application that provides a comprehensive platform for grading and analytics, allowing educators to manage student assessments, track performance, and generate reports.',
+    stackUsed: [
+      'NextJS',
+      'Typescript',
+      'TailwindCSS',
+      'React Query',
+      'Shadcn UI',
+    ],
+    imageUrl: gradific,
+    url: 'https://gradific.com/',
+    compressedImg: '',
+    hasMoreLinks: false,
+    mainUrlName: '',
+    moreLinks: [],
+    status: 'Completed',
+  },
+  {
+    projectName: 'IDCheck v2',
+    description:
+      'A web application that provides a comprehensive platform for identity verification, allowing users to verify their identity using various methods such as NIN, BVN, and Passport. ',
+    stackUsed: [
+      'ReactJS',
+      'Typescript',
+      'TailwindCSS',
+      'Ant Design',
+      'React Query',
+      'API Integration',
+    ],
+    imageUrl: idcheck,
+    url: 'https://idcheck-dev.netlify.app/',
+    compressedImg: '',
+    hasMoreLinks: false,
+    moreLinks: [],
+    mainUrlName: '',
+    status: 'In-Progress',
   },
   // {
   //   projectName: 'Transit flow Logististcs',
@@ -221,7 +290,7 @@ export const skillsData = [
   'JavaScript',
   'TailwindCSS',
   'NextJS',
-  'BaaS',
+  'Ant Design',
   'ReactJS',
   'TypeScript',
   'Figma',
